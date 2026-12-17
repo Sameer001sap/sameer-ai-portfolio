@@ -12,7 +12,7 @@ class ChatRequest(BaseModel):
     question: str
 
 
-@app.get("/", response_class=HTMLResponse)
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def serve_home():
     return (BASE_DIR / "index.html").read_text(encoding="utf-8")
 
