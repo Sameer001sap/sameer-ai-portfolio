@@ -74,7 +74,7 @@ def classify_intent(state: AgentState) -> AgentState:
 
 def generate_reply(state: AgentState) -> AgentState:
     api_key = (os.getenv("GEMINI_API_KEY") or os.getenv("LLM_API_KEY") or "").strip()
-    model_name = (os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
+    model_name = "gemini-3.5-flash-lite"
 
     if not api_key or api_key == "your-gemini-api-key-here":
         return {
